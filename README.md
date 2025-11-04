@@ -1,4 +1,26 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 图片预览组件演示 (Image Preview Demo)
+
+这是一个基于 React Native 的图片预览组件示例项目，展示了如何实现支持以下功能的图片查看器：
+
+- ✅ **双指缩放**：使用双指捏合手势缩放图片
+- ✅ **单指拖动**：放大后可以拖动查看图片不同部分
+- ✅ **双击缩放**：双击快速放大/缩小图片
+- ✅ **流畅动画**：基于 Reanimated 3 的高性能动画
+
+## 技术栈
+
+- React Native 0.81.5
+- react-native-gesture-handler 2.29.1
+- react-native-reanimated 3.19.0
+- TypeScript 5.8.3
+
+## ⚠️ 重要说明
+
+**Android Modal 兼容性问题**：React Native 的 `Modal` 组件在 Android 上与 `react-native-gesture-handler` 不兼容。本项目使用绝对定位的 `View` 代替 `Modal` 来实现全屏预览。
+
+详细说明请查看：[MODAL_ISSUE.md](./MODAL_ISSUE.md)
+
+---
 
 # Getting Started
 
@@ -24,6 +46,8 @@ With Metro running, open a new terminal window/pane from the root of your React 
 
 ### Android
 
+#### 在模拟器上运行
+
 ```sh
 # Using npm
 npm run android
@@ -31,6 +55,20 @@ npm run android
 # OR using Yarn
 yarn android
 ```
+
+#### 🚀 在真机上运行（推荐）
+
+手势功能在真机上体验更佳！使用以下命令：
+
+```sh
+# 1. 检查设备连接状态
+yarn android:check
+
+# 2. 在真机上运行（自动清理并构建）
+yarn android:device
+```
+
+详细的真机运行指南请参考 **[ANDROID_DEVICE_GUIDE.md](./ANDROID_DEVICE_GUIDE.md)**
 
 ### iOS
 

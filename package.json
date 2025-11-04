@@ -4,16 +4,26 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
+    "android:device": "bash run-device.sh",
+    "android:check": "bash check-device.sh",
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "start:reset": "react-native start --reset-cache",
+    "pods": "cd ios && pod install && cd ..",
+    "clean:ios": "cd ios && rm -rf Pods Podfile.lock && pod install && cd ..",
+    "clean:android": "cd android && ./gradlew clean && cd ..",
+    "clean": "rm -rf node_modules && yarn install",
+    "check": "bash check-setup.sh"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.81.5",
     "react": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-gesture-handler": "^2.29.1",
+    "react-native-reanimated": "~3.19.0",
+    "react-native-safe-area-context": "^5.6.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
