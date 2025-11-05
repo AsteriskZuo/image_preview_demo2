@@ -16,9 +16,11 @@
 
 ## ⚠️ 重要说明
 
-**Android Modal 兼容性问题**：React Native 的 `Modal` 组件在 Android 上与 `react-native-gesture-handler` 不兼容。本项目使用绝对定位的 `View` 代替 `Modal` 来实现全屏预览。
+**Android Modal 手势支持**：React Native 的 `Modal` 组件在 Android 上需要特殊配置才能与 `react-native-gesture-handler` 正常工作。本项目使用官方推荐的 `GestureHandlerRootView` 方案。
 
-详细说明请查看：[MODAL_ISSUE.md](./MODAL_ISSUE.md)
+详细说明请查看：
+- [MODAL_GESTURE_SOLUTION.md](./MODAL_GESTURE_SOLUTION.md) - 官方解决方案
+- [MODAL_ISSUE.md](./MODAL_ISSUE.md) - 问题原理和其他方案
 
 ---
 

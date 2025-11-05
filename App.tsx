@@ -7,7 +7,7 @@
 
 import React, { useState } from 'react';
 import {
-  // Modal,
+  Modal,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -94,7 +94,7 @@ function AppContent() {
       </View>
 
       {/* 全屏图片预览 */}
-      {selectedImage !== null ? (
+      {/* {selectedImage !== null ? (
         <View style={styles.fullscreenOverlay}>
           <ImagePreview
             source={{ uri: selectedImage }}
@@ -108,15 +108,16 @@ function AppContent() {
             <Text style={styles.closeButtonText}>✕ 关闭</Text>
           </TouchableOpacity>
         </View>
-      ) : null}
+      ) : null} */}
       {/* 全屏图片预览模态框 */}
-      {/* <Modal
+      <Modal
         visible={selectedImage !== null}
         transparent
         statusBarTranslucent
         onRequestClose={() => setSelectedImage(null)}
       >
-        <View style={styles.modalContainer}>
+        {/* 在 Modal 内部使用 GestureHandlerRootView 确保手势正常工作 */}
+        <GestureHandlerRootView style={styles.modalContainer}>
           {selectedImage && (
             <ImagePreview
               source={{ uri: selectedImage }}
@@ -130,8 +131,8 @@ function AppContent() {
           >
             <Text style={styles.closeButtonText}>✕ 关闭</Text>
           </TouchableOpacity>
-        </View>
-      </Modal> */}
+        </GestureHandlerRootView>
+      </Modal>
     </View>
   );
 }
@@ -201,6 +202,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#999',
     marginBottom: 4,
+  },
+  modalContainer: {
+    flex: 1,
+    backgroundColor: '#000',
+    zIndex: 1000,
   },
   fullscreenOverlay: {
     position: 'absolute',

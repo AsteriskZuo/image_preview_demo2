@@ -53,7 +53,36 @@ React Native 的 `Modal` 组件在不同平台有不同的实现：
 
 ## ✅ 解决方案
 
-### 方案 1：使用绝对定位的 View（推荐 - 当前使用）
+> 💡 **更新**：官方提供了完美的解决方案！详见 [MODAL_GESTURE_SOLUTION.md](./MODAL_GESTURE_SOLUTION.md)
+
+### 方案 1：在 Modal 内使用 `GestureHandlerRootView`（✨ 官方推荐）
+
+**这是 `react-native-gesture-handler` 官方提供的解决方案！**
+
+```typescript
+import { Modal } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+<Modal visible={visible}>
+  {/* ✅ 在 Modal 内创建新的手势上下文 */}
+  <GestureHandlerRootView style={{ flex: 1 }}>
+    <ImagePreview />
+  </GestureHandlerRootView>
+</Modal>
+```
+
+**优点**：
+- ✅ 完美解决 Modal 手势问题
+- ✅ 代码简单，只需添加一行
+- ✅ 保留 Modal 的所有功能
+- ✅ Android 和 iOS 行为一致
+- ✅ 官方支持和维护
+
+**详细文档**：[MODAL_GESTURE_SOLUTION.md](./MODAL_GESTURE_SOLUTION.md)
+
+---
+
+### 方案 2：使用绝对定位的 View（备选方案）
 
 **优点**：
 - ✅ 简单直接，不需要额外依赖
@@ -198,14 +227,15 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 ## 📊 方案对比
 
-| 特性 | 绝对定位 View | react-native-modal | Modal + GestureHandlerRootView |
-|------|---------------|-------------------|-------------------------------|
-| 实现复杂度 | ⭐ 简单 | ⭐⭐ 中等 | ⭐⭐⭐ 复杂 |
-| 手势支持 | ✅ 完美 | ✅ 完美 | ⚠️ 不稳定 |
-| 额外依赖 | ❌ 无 | ✅ 需要 | ❌ 无 |
-| 动画效果 | ⚠️ 需自己实现 | ✅ 丰富 | ⚠️ 有限 |
-| StatusBar 覆盖 | ❌ 不覆盖 | ✅ 可覆盖 | ✅ 可覆盖 |
-| 推荐度 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐ |
+| 特性 | Modal + GestureHandlerRootView | 绝对定位 View | react-native-modal |
+|------|--------------------------------|---------------|-------------------|
+| 实现复杂度 | ⭐ 简单 | ⭐ 简单 | ⭐⭐ 中等 |
+| 手势支持 | ✅ 完美 | ✅ 完美 | ✅ 完美 |
+| 额外依赖 | ❌ 无（官方） | ❌ 无 | ✅ 需要 |
+| 动画效果 | ✅ 支持 | ⚠️ 需自己实现 | ✅ 丰富 |
+| StatusBar 覆盖 | ✅ 可覆盖 | ❌ 不覆盖 | ✅ 可覆盖 |
+| 官方支持 | ✅ 是 | ❌ 否 | ❌ 第三方 |
+| 推荐度 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
 
 ---
 
@@ -230,9 +260,12 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 ## 🎯 结论
 
 对于这个项目：
-- ✅ **当前使用**：绝对定位 View（简单有效）
+- ✅ **推荐使用**：Modal + GestureHandlerRootView（官方方案）
+- ✅ **当前使用**：已实现官方方案
 - 📦 **如需更多功能**：可以升级到 `react-native-modal`
-- ❌ **不推荐**：继续使用 React Native 的原生 Modal 组件
+- ✅ **完全可行**：继续使用 React Native 的原生 Modal 组件（配合 GestureHandlerRootView）
+
+**详细实现指南**：请查看 [MODAL_GESTURE_SOLUTION.md](./MODAL_GESTURE_SOLUTION.md)
 
 ---
 
