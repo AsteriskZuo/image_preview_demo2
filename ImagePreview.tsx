@@ -17,6 +17,9 @@ interface ImagePreviewProps {
   source: { uri: string } | number;
   minZoom?: number;
   maxZoom?: number;
+  onClicked?: () => void;
+  onDoubleClicked?: () => void;
+  onLongPressed?: () => void;
 }
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -25,6 +28,9 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
   source,
   minZoom = 1,
   maxZoom = 5,
+  onClicked,
+  onDoubleClicked,
+  onLongPressed,
 }) => {
   // 缩放和位置状态
   const scale = useSharedValue(1);
@@ -36,7 +42,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
 
   // 双指缩放手势
   const pinchGesture = Gesture.Pinch()
-    .onUpdate((event) => {
+    .onUpdate(event => {
       // 计算新的缩放值
       const newScale = savedScale.value * event.scale;
       // 限制缩放范围
@@ -45,7 +51,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
     .onEnd(() => {
       // 保存当前缩放值
       savedScale.value = scale.value;
-      
+
       // 如果缩放小于最小值，弹回最小值
       if (scale.value < minZoom) {
         scale.value = withSpring(minZoom);
@@ -59,7 +65,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
 
   // 单指拖动手势
   const panGesture = Gesture.Pan()
-    .onUpdate((event) => {
+    .onUpdate(event => {
       // 只有在放大时才允许拖动
       if (scale.value > minZoom) {
         translateX.value = savedTranslateX.value + event.translationX;
@@ -89,13 +95,35 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
         scale.value = withSpring(2);
         savedScale.value = 2;
       }
+      console.log('doubleTapGesture');
+      onDoubleClicked?.();
     });
+
+  // 点击手势
+  const tapGesture = Gesture.Tap().onEnd(() => {
+    console.log('tapGesture');
+    onClicked?.();
+  });
+
+  // 长按手势
+  const longPressGesture = Gesture.LongPress()
+    .minDuration(500)
+    .onStart(() => {
+      console.log('longPressGesture');
+      onLongPressed?.();
+    });
+
+  const exclusiveGestures = Gesture.Exclusive(
+    doubleTapGesture,
+    tapGesture,
+  );
 
   // 组合手势：支持同时缩放和拖动
   const composedGesture = Gesture.Simultaneous(
     pinchGesture,
     panGesture,
-    doubleTapGesture
+    longPressGesture,
+    exclusiveGestures,
   );
 
   // 动画样式
@@ -132,4 +160,3 @@ const styles = StyleSheet.create({
     height: SCREEN_HEIGHT,
   },
 });
-
